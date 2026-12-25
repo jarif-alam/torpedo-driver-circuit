@@ -9,11 +9,12 @@ PCB = os.path.join(HERE, "torpedo_driver_v4.kicad_pcb")
 OX, OY = 100.0, 50.0
 mm = pcbnew.FromMM
 NAME = "Md. Jarif Alam"
-SUPERVISOR = "Supervised by Dr. Khalilur Rahman"
+SUPERVISOR = "Supervised by Dr. Md. Khalilur Rahman"
 FRONT = (8.3, 42.6, 13.4)         # x, y of top-left corner (board mm), width: empty logic-side area
-BACK = (1.5, 27.6, 20.0)          # between the ESP32 header rows, as seen from the top; drawn mirrored
+BACK = (1.5, 26.0, 20.0)          # between the ESP32 header rows, as seen from the top; drawn mirrored
 CREDITS = [(NAME, pcbnew.F_SilkS, 15.0, 48.95, 1.0), (SUPERVISOR, pcbnew.F_SilkS, 15.0, 50.65, 0.8),       # text, layer, centre x, y (board mm), height
-           (NAME, pcbnew.B_SilkS, 11.5, 35.95, 0.9), (SUPERVISOR, pcbnew.B_SilkS, 11.5, 37.25, 0.8)]
+           (NAME, pcbnew.B_SilkS, 11.5, 34.35, 0.9),
+           ("Supervised by", pcbnew.B_SilkS, 11.5, 35.75, 0.8), ("Dr. Md. Khalilur Rahman", pcbnew.B_SilkS, 11.5, 37.15, 0.8)]     # two lines: one would reach the board edge
 
 def logo_runs(width_mm, px_per_mm):
     im = Image.open(os.path.join(HERE, "duburi_logo.png")).convert("RGB")
