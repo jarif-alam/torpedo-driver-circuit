@@ -1,4 +1,4 @@
-"""Add the BRACU Duburi logo and designer name to the silkscreen of torpedo_driver_v4.kicad_pcb, then re-run DRC
+"""Add the BRACU Duburi logo with the designer and supervisor names under it to the silkscreen of torpedo_driver_v4.kicad_pcb, then re-run DRC
 so drc.rpt matches the final board. Blue parts of the logo become silkscreen ink.
 Run after route_v4.py, with KiCad 7's python:  python3 add_branding.py"""
 import os, pcbnew
@@ -8,10 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.join(HERE, "torpedo_driver_v4.kicad_pcb")
 OX, OY = 100.0, 50.0
 mm = pcbnew.FromMM
-NAME = "Md. Jarif Alam 13"
+NAME = "Md. Jarif Alam"
+SUPERVISOR = "Supervised by Dr. Khalilur Rahman"
 FRONT = (8.3, 42.6, 13.4)         # x, y of top-left corner (board mm), width: empty logic-side area
 BACK = (1.5, 27.6, 20.0)          # between the ESP32 header rows, as seen from the top; drawn mirrored
-NAME_AT = (13.0, 56.0)
+CREDITS = [(NAME, pcbnew.F_SilkS, 15.0, 48.95, 1.0), (SUPERVISOR, pcbnew.F_SilkS, 15.0, 50.65, 0.8),       # text, layer, centre x, y (board mm), height
+           (NAME, pcbnew.B_SilkS, 11.5, 35.95, 0.9), (SUPERVISOR, pcbnew.B_SilkS, 11.5, 37.25, 0.8)]
 
 def logo_runs(width_mm, px_per_mm):
     im = Image.open(os.path.join(HERE, "duburi_logo.png")).convert("RGB")
@@ -52,11 +54,12 @@ def add_logo(board, layer, x, y, width, mirror):
 board = pcbnew.LoadBoard(PCB)
 h1 = add_logo(board, pcbnew.F_SilkS, *FRONT, mirror=False)
 h2 = add_logo(board, pcbnew.B_SilkS, *BACK, mirror=True)
-t = pcbnew.PCB_TEXT(board); t.SetText(NAME); t.SetLayer(pcbnew.F_SilkS)
-t.SetPosition(pcbnew.VECTOR2I(mm(OX + NAME_AT[0]), mm(OY + NAME_AT[1])))
-t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); t.SetTextThickness(mm(0.15)); board.Add(t)
-bb = t.GetBoundingBox()
-print("name box mm:", [round(pcbnew.ToMM(v) - 100, 2) for v in (bb.GetX(), bb.GetY(), bb.GetX() + bb.GetWidth(), bb.GetY() + bb.GetHeight())])
+for text, layer, x, y, size in CREDITS:
+    t = pcbnew.PCB_TEXT(board); t.SetText(text); t.SetLayer(layer); t.SetMirrored(layer == pcbnew.B_SilkS)
+    t.SetPosition(pcbnew.VECTOR2I(mm(OX + x), mm(OY + y)))
+    t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(0.15)); board.Add(t)
+    bb = t.GetBoundingBox()
+    print(text, "box mm:", [round(pcbnew.ToMM(v) - o, 2) for v, o in ((bb.GetX(), OX), (bb.GetY(), OY), (bb.GetRight(), OX), (bb.GetBottom(), OY))])
 print("logo heights mm:", round(h1, 2), round(h2, 2))
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 pcbnew.SaveBoard(PCB, board)

@@ -200,9 +200,9 @@ def silkscreen():
     # logic 5 V input
     text("LOGIC 5V IN", 9.5, 3.0, 0.9, bold=True); text("GND", 7.0, 13.2, 0.8); text("+5V", 12.1, 13.2, 0.8)
     # title block on the empty logic area (logo and name are added by add_branding.py above it)
-    text("TORPEDO DRIVER v4", 15.0, 50.2, 1.2, bold=True)
-    text("isolated logic / power", 15.0, 52.0, 0.9)
-    text("LOGIC SIDE: GNDL", 15.0, 54.0, 0.9, bold=True)
+    text("TORPEDO DRIVER v4", 15.0, 53.4, 1.2, bold=True)
+    text("isolated logic / power", 15.0, 55.2, 0.9)
+    text("LOGIC SIDE: GNDL", 15.0, 57.2, 0.9, bold=True)
     text("POWER SIDE: GNDP", 55.5, 48.0, 0.9, bold=True)
     # isolation channel: label and dashed edges only where no opto body sits
     text("ISOLATION", 37.0, 46.0, 1.0, rot=90, bold=True)
